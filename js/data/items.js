@@ -1,10 +1,10 @@
 // 장비 120개 = 8단계 × 13 + 보스 고유 16. 재료 · 제작법 · 강화표 · 소모품.
-// src: shop(상점) · craft(대장간에서 제작) · drop(몬스터가 드물게) · boss(보스 고유)
+// src: shop(상점) · craft(수리점에서 제작) · drop(몬스터가 드물게) · boss(보스 고유)
 // rar: 0 일반 · 1 고급 · 2 희귀 · 3 영웅 · 4 전설
 import { ELEMENTS } from './skills.js';
 
 export const SLOTS = ['staff', 'hat', 'robe', 'shoes', 'ring', 'amulet'];
-export const SLOT_NAME = { staff: '지팡이', hat: '모자', robe: '로브', shoes: '신발', ring: '반지', amulet: '목걸이' };
+export const SLOT_NAME = { staff: '마도서', hat: '모자', robe: '로브', shoes: '신발', ring: '반지', amulet: '목걸이' };
 export const SLOT_ICON = { staff: '🪄', hat: '🎩', robe: '👘', shoes: '👢', ring: '💍', amulet: '📿' };
 export const RARITY = [
   { name: '일반', color: '#d8d0c0' }, { name: '고급', color: '#7ad070' }, { name: '희귀', color: '#6aa8ff' },
@@ -22,9 +22,9 @@ const ROBE_C = ['', '#c8423a', '#4650a0', '#648c50', '#783c8c', '#3c788c', '#8c6
 
 // 재료: 장마다 흔한 것 1 · 귀한 것 1, 그리고 어디서나 나오는 강화석·마력 결정
 export const MATERIALS = {
-  m1a: { name: '슬라임 젤리', tier: 1, icon: '🟢' }, m1b: { name: '고블린 송곳니', tier: 1, icon: '🦷' },
-  m2a: { name: '늪 이끼', tier: 2, icon: '🌿' }, m2b: { name: '리자드 비늘', tier: 2, icon: '🐊' },
-  m3a: { name: '화염석', tier: 3, icon: '🔥' }, m3b: { name: '오크 철괴', tier: 3, icon: '⛓️' },
+  m1a: { name: '슬라임 젤리', tier: 1, icon: '🟢' }, m1b: { name: '불량생 배지', tier: 1, icon: '🦷' },
+  m2a: { name: '늪 이끼', tier: 2, icon: '🌿' }, m2b: { name: '물때 낀 비늘', tier: 2, icon: '🐊' },
+  m3a: { name: '화염석', tier: 3, icon: '🔥' }, m3b: { name: '깡패 쇠사슬', tier: 3, icon: '⛓️' },
   m4a: { name: '서리 결정', tier: 4, icon: '❄️' }, m4b: { name: '늑대 은빛 털', tier: 4, icon: '🐺' },
   m5a: { name: '폭풍 깃털', tier: 5, icon: '🪶' }, m5b: { name: '하늘 돌', tier: 5, icon: '🌫️' },
   m6a: { name: '낡은 책장', tier: 6, icon: '📜' }, m6b: { name: '영혼 잉크', tier: 6, icon: '🖋️' },
@@ -45,10 +45,10 @@ function add(it) {
 }
 for (let t = 1; t <= 8; t++) {
   const e1 = ELEMENTS[(t * 2) % 9], e2 = ELEMENTS[(t * 2 + 4) % 9], e3 = ELEMENTS[(t * 5 + 1) % 9];
-  const m = 6 + t * 9; // 지팡이 마력 기준
-  add({ slot: 'staff', tier: t, rar: 0, src: 'shop', el: 'arcane', name: `${WOOD_T[t]} 지팡이`, st: { matk: m }, look: { orb: EL_HEX.arcane, wood: WOOD_C[t] } });
-  add({ slot: 'staff', tier: t, rar: 1, src: 'craft', el: e1, name: `${EL_WORD[e1]}의 ${WOOD_T[t]} 지팡이`, st: { matk: Math.round(m * 1.15), elem: 8 + t * 2 }, look: { orb: EL_HEX[e1], wood: WOOD_C[t] } });
-  add({ slot: 'staff', tier: t, rar: 2, src: 'drop', el: e2, name: `${EL_WORD[e2]}의 ${WOOD_T[t]} 마법봉`, st: { matk: Math.round(m * 1.3), elem: 12 + t * 2, crit: 2 + t }, look: { orb: EL_HEX[e2], wood: WOOD_C[t] } });
+  const m = 6 + t * 9; // 마도서 마력 기준
+  add({ slot: 'staff', tier: t, rar: 0, src: 'shop', el: 'arcane', name: `${WOOD_T[t]} 마도서`, st: { matk: m }, look: { orb: EL_HEX.arcane, wood: WOOD_C[t] } });
+  add({ slot: 'staff', tier: t, rar: 1, src: 'craft', el: e1, name: `${EL_WORD[e1]}의 ${WOOD_T[t]} 마도서`, st: { matk: Math.round(m * 1.15), elem: 8 + t * 2 }, look: { orb: EL_HEX[e1], wood: WOOD_C[t] } });
+  add({ slot: 'staff', tier: t, rar: 2, src: 'drop', el: e2, name: `${EL_WORD[e2]}의 ${WOOD_T[t]} 비전서`, st: { matk: Math.round(m * 1.3), elem: 12 + t * 2, crit: 2 + t }, look: { orb: EL_HEX[e2], wood: WOOD_C[t] } });
   add({ slot: 'hat', tier: t, rar: 0, src: 'shop', name: `${CLOTH_T[t]} 고깔모자`, st: { mp: 6 + t * 6, def: 1 + t }, look: { c: HAT_C[t], band: '#e3b341' } });
   add({ slot: 'hat', tier: t, rar: 1, src: 'craft', name: `${EL_WORD[e3]}의 ${CLOTH_T[t]} 마법사 모자`, st: { mp: 10 + t * 8, def: 2 + t, cdr: 2 + Math.floor(t / 2) }, look: { c: HAT_C[(t % 8) + 1], band: EL_HEX[e3] } });
   add({ slot: 'robe', tier: t, rar: 0, src: 'shop', name: `${CLOTH_T[t]} 수련복`, st: { hp: 14 + t * 14, def: 2 + t * 3 }, look: { c: ROBE_C[t], trim: '#f1e6d2' } });
@@ -62,8 +62,8 @@ for (let t = 1; t <= 8; t++) {
 }
 // 보스 고유 (보스마다 둘: 처음 쓰러뜨리면 하나는 꼭)
 const UNIQUE = [
-  ['goblin_chief', 1, 'staff', '족장의 뼈 몽둥이 지팡이', { matk: 22, crit: 6, gold: 10 }, { orb: '#e0c060', wood: '#e8dcc0' }, 'earth'],
-  ['goblin_chief', 1, 'amulet', '고블린 왕관 조각', { hp: 40, mp: 20, drop: 10 }, { c: '#e0b030' }],
+  ['goblin_chief', 1, 'staff', '족장의 뼈 몽둥이 마도서', { matk: 22, crit: 6, gold: 10 }, { orb: '#e0c060', wood: '#e8dcc0' }, 'earth'],
+  ['goblin_chief', 1, 'amulet', '불량생 왕관 조각', { hp: 40, mp: 20, drop: 10 }, { c: '#e0b030' }],
   ['morga', 2, 'hat', '늪 마녀의 고깔', { mp: 50, elem: 12, cdr: 6 }, { c: '#203020', band: '#90c060' }],
   ['morga', 2, 'ring', '독안개 반지', { matk: 14, crit: 5, drain: 2 }, { c: '#90c060' }],
   ['bolg', 3, 'robe', '대족장의 가죽 갑옷', { hp: 140, def: 30, regen: 1 }, { c: '#5a3228', trim: '#c85028' }],
@@ -71,12 +71,12 @@ const UNIQUE = [
   ['ceres', 4, 'hat', '빙결 여왕의 왕관 모자', { mp: 90, elem: 18, crit: 6 }, { c: '#b4dcf5', band: '#ffffff', gem: '#78c8ff' }],
   ['ceres', 4, 'amulet', '녹지 않는 눈꽃', { hp: 120, mp: 60, regen: 2 }, { c: '#c8f0ff' }],
   ['kai', 5, 'robe', '바람 집행자의 외투', { hp: 220, def: 40, speed: 10, cdr: 8 }, { c: '#2a4a4a', trim: '#a0f0d0' }],
-  ['kai', 5, 'staff', '폭풍을 부르는 지팡이', { matk: 100, elem: 22, crit: 8 }, { orb: '#a0f0d0', wood: '#2a4a4a' }, 'wind'],
+  ['kai', 5, 'staff', '폭풍을 부르는 마도서', { matk: 100, elem: 22, crit: 8 }, { orb: '#a0f0d0', wood: '#2a4a4a' }, 'wind'],
   ['nekros', 6, 'hat', '리치의 검은 관', { mp: 150, elem: 24, drain: 3 }, { c: '#3a2050', band: '#e0c060', gem: '#80ff80' }],
   ['nekros', 6, 'ring', '영혼 사슬 반지', { matk: 40, crit: 10, drain: 4 }, { c: '#80ff80' }],
   ['baltar', 7, 'robe', '시간술사의 법의', { hp: 380, def: 60, cdr: 14, mpRegen: 1.5 }, { c: '#2a1030', trim: '#e0c060' }],
   ['baltar', 7, 'amulet', '멈춘 모래시계', { hp: 260, mp: 140, cdr: 8 }, { c: '#e0c060' }],
-  ['azdaha', 8, 'staff', '용살자의 지팡이', { matk: 190, elem: 35, crit: 12 }, { orb: '#ffcf40', wood: '#f0e6c8' }, 'fire'],
+  ['azdaha', 8, 'staff', '용살자의 마도서', { matk: 190, elem: 35, crit: 12 }, { orb: '#ffcf40', wood: '#f0e6c8' }, 'fire'],
   ['azdaha', 8, 'hat', '용살자의 모자', { mp: 220, elem: 30, crit: 10, cdr: 10 }, { c: '#962838', band: '#ffc85a', gem: '#fff078' }],
 ];
 for (const [boss, t, slot, name, st, look, el] of UNIQUE) add({ slot, tier: t, rar: 4, src: 'boss', bossOf: boss, name, st, look, el: el || (slot === 'staff' ? 'arcane' : undefined) });
@@ -107,7 +107,7 @@ export const CONSUMABLES = {
   mp2: { name: '마나 물약', kind: 'mp', val: 90, price: 80, lv: 15, color: '#3264dc' },
   mp3: { name: '큰 마나 물약', kind: 'mp', val: 220, price: 210, lv: 30, color: '#2850c8' },
   mp4: { name: '최고급 마나 물약', kind: 'mp', val: 480, price: 480, lv: 45, color: '#3c28be' },
-  recall: { name: '귀환 주문서', kind: 'recall', price: 60, lv: 1, color: '#7850c8', desc: '마지막으로 들른 마을로 바로 돌아가요.' },
+  recall: { name: '귀환 주문서', kind: 'recall', price: 60, lv: 1, color: '#7850c8', desc: '마지막으로 들른 쉼터 거리로 바로 돌아가요.' },
   protect: { name: '강화 보호 주문서', kind: 'protect', price: 6000, lv: 10, color: '#f0d060', desc: '강화가 실패해도 장비가 부서지지 않아요 (한 번 씀).' },
   forget: { name: '망각의 물약', kind: 'reset', price: 800, lv: 10, color: '#c8c8dc', desc: '배운 스킬과 능력치를 모두 되돌려 점수를 돌려받아요.' },
 };

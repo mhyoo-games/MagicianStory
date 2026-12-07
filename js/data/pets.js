@@ -5,7 +5,7 @@ export const PET_RARITY = [
   { name: '영웅', color: '#c080ff' }, { name: '전설', color: '#ffb040' },
 ];
 export const PETS = {
-  carrot: { name: '캐럿', rar: 0, model: 'cat', c: '#f08a34', c2: '#fbe3c8', stripes: '#c4621f', eff: { gold: 6, pickup: 1 }, desc: '처음부터 함께한 주황 고양이. 골드를 더 많이 주워 와요.' },
+  carrot: { name: '모카', rar: 0, model: 'cat', c: '#8c88a8', c2: '#c8c4dc', eff: { gold: 6, pickup: 1 }, desc: '처음부터 함께한 잿빛 고양이. 골드를 더 많이 주워 와요.' },
   ash: { name: '잿빛 고양이', rar: 0, model: 'cat', c: '#8c909c', c2: '#c8cad2', stripes: '#646874', eff: { exp: 5 }, desc: '경험치를 조금 더 얻어요.' },
   jelly: { name: '아기 슬라임', rar: 0, model: 'slime', c: '#7ed36a', eff: { regen: 0.6 }, desc: '곁에 있으면 체력이 천천히 차요.' },
   sparrow: { name: '참새', rar: 0, model: 'bird', c: '#a0784a', c2: '#e8d8b8', eff: { speed: 4 }, desc: '조금 더 빨리 걸어요.' },

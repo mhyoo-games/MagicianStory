@@ -1,4 +1,4 @@
-// 화면 위 HTML: HUD · 대화 · 창(가방·스킬·능력치·이야기·펫·지도·단축키·상점·대장간·펫 상자) · 선택 창
+// 화면 위 HTML: HUD · 대화 · 창(가방·스킬·능력치·이야기·펫·지도·단축키·상점·수리점·펫 상자) · 선택 창
 import * as R from './rules.js';
 import { keyLabel } from './input.js';
 import { audio, sfx } from './audio.js';
@@ -168,12 +168,12 @@ export class UI {
     if (k === 'stats') return ['🧙 능력치', this.vStats()];
     if (k === 'story') return ['📜 이야기', this.vStory()];
     if (k === 'pets') return ['🐾 펫', this.vPets()];
-    if (k === 'map' || k === 'warp') return [k === 'warp' ? '🔮 순간 이동 비석' : '🗺️ 지도', this.vMap(k === 'warp')];
+    if (k === 'map' || k === 'warp') return [k === 'warp' ? '🛗 순간 이동 엘리베이터' : '🗺️ 지도', this.vMap(k === 'warp')];
     if (k === 'keys') return ['⌨️ 단축키 설정', this.vKeys()];
     if (k === 'menu') return ['⚙️ 메뉴', this.vMenu()];
     if (k === 'credits') return ['ℹ️ 만든 사람 · 출처', this.vCredits()];
-    if (k.startsWith('shop:')) return [{ 'shop:potion': '🧪 물약 가게', 'shop:staff': '🪄 지팡이 가게', 'shop:cloth': '👒 옷 가게', 'shop:general': '🎒 잡화점' }[k], this.vShop(k.slice(5))];
-    if (k === 'smith') return ['⚒️ 대장간', this.vSmith()];
+    if (k.startsWith('shop:')) return [{ 'shop:potion': '🧪 물약 가게', 'shop:staff': '🪄 마도서 가게', 'shop:cloth': '👒 옷 가게', 'shop:general': '🎒 편의점' }[k], this.vShop(k.slice(5))];
+    if (k === 'smith') return ['⚒️ 수리점', this.vSmith()];
     if (k === 'petshop') return ['🎁 펫 가게', this.vPetShop()];
     return ['', ''];
   }
@@ -189,7 +189,7 @@ export class UI {
       right += `<div class="detail">${sel ? this.itemDetail(sel) : '<p class="dim">장비를 눌러 자세히 보기</p>'}</div>`;
     } else if (tab === 'mats') {
       const ms = Object.entries(s.mats).filter(([, n]) => n > 0);
-      right += `<div class="matlist">${ms.map(([id, n]) => `<div class="mat"><span>${MATERIALS[id].icon}</span><b>${MATERIALS[id].name}</b><em>×${n}</em></div>`).join('') || '<p class="dim">재료가 없어요. 몬스터를 쓰러뜨리면 떨어져요.</p>'}</div><p class="dim">재료는 대장간에서 장비를 만들거나 강화하는 데 써요.</p>`;
+      right += `<div class="matlist">${ms.map(([id, n]) => `<div class="mat"><span>${MATERIALS[id].icon}</span><b>${MATERIALS[id].name}</b><em>×${n}</em></div>`).join('') || '<p class="dim">재료가 없어요. 몬스터를 쓰러뜨리면 떨어져요.</p>'}</div><p class="dim">재료는 수리점에서 장비를 만들거나 강화하는 데 써요.</p>`;
     } else {
       const cs = Object.entries(s.cons).filter(([, n]) => n > 0);
       right += `<div class="conslist">${cs.map(([id, n]) => { const c = CONSUMABLES[id]; const q = c.kind === 'hp' || c.kind === 'mp'; return `<div class="cons"><span style="color:${c.color}">●</span><b>${c.name}</b><em>×${n}</em>${q ? `<button data-quick="${id}" class="${s.quick[c.kind] === id ? 'on' : ''}">${s.quick[c.kind] === id ? '빠른 칸 ✓' : '빠른 칸에'}</button>` : c.kind === 'recall' ? '<button data-use="recall">쓰기</button>' : c.kind === 'reset' ? '<button data-use="forget">쓰기</button>' : `<small>${c.desc || ''}</small>`}</div>`; }).join('') || '<p class="dim">소모품이 없어요</p>'}</div>`;
@@ -202,7 +202,7 @@ export class UI {
     const cur = R.equipped(s, it.slot), cst = cur && cur.uid !== uid ? R.itemStats(cur) : null;
     let cmp = '';
     if (cst) { const keys = new Set([...Object.keys(st), ...Object.keys(cst)]); cmp = `<span class="cmp">${[...keys].map((k) => { const d = +((st[k] || 0) - (cst[k] || 0)).toFixed(1); return d ? `<i class="${d > 0 ? 'up' : 'down'}">${STAT_NAME[k] || k} ${d > 0 ? '▲' : '▼'}${Math.abs(d)}</i>` : ''; }).join('')}</span>`; }
-    const src = { shop: '상점', craft: '대장간 제작', drop: '몬스터가 드물게', boss: '보스 고유' }[it.src];
+    const src = { shop: '상점', craft: '수리점 제작', drop: '몬스터가 드물게', boss: '보스 고유' }[it.src];
     return `<div class="det"><div class="big" style="border-color:${RARITY[it.rar].color}">${itemIcon(it)}</div><div><b style="color:${RARITY[it.rar].color}">${esc(it.name)}${inst.plus ? ` +${inst.plus}` : ''}</b><small>${RARITY[it.rar].name} · ${SLOT_NAME[it.slot]} · Lv.${it.lv} 이상 · ${src}${it.el && it.el !== 'arcane' ? ` · ${ELEM_ICON[it.el]} ${ELEM_NAME[it.el]}` : ''}</small><p>${statLine(st)}</p>${cmp}
       <div class="row">${eq ? '<span class="dim">입고 있어요</span>' : R.canEquip(s, inst.id) ? `<button data-equip="${uid}">입기</button>` : `<span class="dim">Lv.${it.lv}부터 입을 수 있어요</span>`}</div></div></div>`;
   }
@@ -252,7 +252,7 @@ export class UI {
   }
   vMap(warp) {
     const s = this.g.s, allowed = R.allowedIdx(s), cur = this.g.A.id, qr = R.stepRegion(s);
-    let html = warp ? '<p class="dim">들렀던 마을의 비석으로 순간 이동할 수 있어요.</p>' : `<p class="dim">루미나에서 오른쪽으로 계속 걸어 나가는 여정이에요. 마을 비석끼리는 순간 이동할 수 있어요.</p>`;
+    let html = warp ? '<p class="dim">들렀던 거리의 엘리베이터로 순간 이동할 수 있어요.</p>' : `<p class="dim">루미나에서 오른쪽으로 계속 걸어 나가는 여정이에요. 마을 비석끼리는 순간 이동할 수 있어요.</p>`;
     html += '<div class="route">' + ORDER.map((id) => {
       const r = REGIONS[id], open = r.idx <= allowed, here = id === cur, town = r.kind === 'town', canWarp = warp && town && s.warps.includes(id) && !here;
       return `<button class="node ${town ? 'town' : r.kind} ${here ? 'here' : ''} ${open ? '' : 'lock'} ${qr === id ? 'quest' : ''}" ${canWarp ? `data-warp="${id}"` : 'disabled'}><b>${town ? '🏘️' : r.kind === 'cave' ? '🕳️' : '🌲'} ${open ? esc(r.name) : '???'}</b><small>${r.ch}장${here ? ' · 지금 여기' : ''}${qr === id ? ' · 📍퀘스트' : ''}${r.boss && s.beaten[r.boss] ? ' · 보스 ✓' : ''}${r.mid && s.beaten[r.mid] ? ' · 중간보스 ✓' : ''}</small>${canWarp ? '<em>이동 →</em>' : ''}</button>`;
@@ -275,8 +275,8 @@ export class UI {
   }
   vCredits() {
     return `<div class="credits"><p><b>매지션 스토리</b> — 만든 사람 <b>심심풀이</b></p>
-      <p>주인공 · 마을 사람 · 고양이 캐럿의 바탕: <b>Pepper&amp;Carrot</b> — David Revoy, <a href="https://www.peppercarrot.com" target="_blank" rel="noopener">peppercarrot.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. 원작 그림을 그대로 쓰지 않고 이 게임에 맞게 새로 만들었어요.</p>
-      <p>타일 · 건물 · 나무 · 사람과 몬스터 픽셀 그림: <b>Pixel Crawler</b> — Anokolisa (<a href="https://www.patreon.com/Anokolisa" target="_blank" rel="noopener">patreon.com/Anokolisa</a>). 색을 바꾸거나 옷·모자를 그려 입혀 이 게임에 맞게 고쳐 썼어요.</p>
+      <p>사람 · 가구 · 바닥과 벽 · 움직이는 소품 · 고양이 모카 픽셀 그림: <b>Modern Interiors</b> — LimeZu (<a href="https://limezu.itch.io" target="_blank" rel="noopener">limezu.itch.io</a>). 산 에셋을 이 게임에 맞게 잘라 붙이거나 색을 바꿔 썼어요. 그림만 따로 떼어 쓰거나 나눠 주면 안 돼요.</p>
+      <p>몬스터 · 펫 일부 · 마법 탄 · 이펙트: 코드로 직접 그림.</p>
       <p>글꼴: <b>갈무리</b> — quiple, SIL Open Font License 1.1.</p>
       <p>그리기: three.js (MIT).</p>
       <p class="dim">음악과 효과음은 모두 브라우저에서 바로 지어내요. 저장은 이 브라우저에만 남아요 (저장 칸 3개).</p></div>`;
@@ -291,7 +291,7 @@ export class UI {
         const sub = isItem ? `${RARITY[it.rar].name} · ${SLOT_NAME[it.slot]} · Lv.${it.lv} · ${statLine(it.st)}` : it.desc || (it.kind === 'hp' ? `체력 ${it.val} 회복` : `마나 ${it.val} 회복`) + ` · 가진 것 ${s.cons[id] || 0}`;
         return `<div class="row-it"><span class="ic" style="color:${isItem ? RARITY[it.rar].color : it.color}">${isItem ? itemIcon(it) : '🧪'}</span><div><b style="color:${isItem ? RARITY[it.rar].color : '#fff'}">${esc(it.name)}</b><small>${esc(sub)}</small></div><button data-buy="${id}" ${s.gold >= it.price ? '' : 'disabled'}>${it.price.toLocaleString()}G</button>${!isItem ? `<button data-buy10="${id}" ${s.gold >= it.price * 10 ? '' : 'disabled'}>×10</button>` : ''}</div>`;
       }).join('') + '</div>';
-      if (kind === 'staff' || kind === 'cloth') html += '<p class="dim">상점 장비는 기본만 팔아요. 더 좋은 장비는 대장간에서 만들거나 몬스터·보스에게서 얻어요.</p>';
+      if (kind === 'staff' || kind === 'cloth') html += '<p class="dim">상점 장비는 기본만 팔아요. 더 좋은 장비는 수리점에서 만들거나 몬스터·보스에게서 얻어요.</p>';
     } else {
       const inv = s.inv.filter((i) => !Object.values(s.equip).includes(i.uid));
       html += '<div class="shoplist">' + inv.map((i) => { const it = ITEMS[i.id]; return `<div class="row-it"><span class="ic">${itemIcon(it)}</span><div><b style="color:${RARITY[it.rar].color}">${esc(it.name)}${i.plus ? ` +${i.plus}` : ''}</b><small>${statLine(R.itemStats(i))}</small></div><button data-sell="${i.uid}">${R.sellPrice(i).toLocaleString()}G</button></div>`; }).join('') + '</div>';
@@ -306,7 +306,7 @@ export class UI {
     const have = (k) => s.mats[k] || 0;
     if (tab === 'craft') {
       const ids = R.recipesFor(g.A.id).sort((a, b) => ITEMS[b].tier - ITEMS[a].tier);
-      html += '<p class="dim">몬스터가 떨어뜨린 재료로 장비를 만들어요. 이 마을에서는 지금 장까지의 제작법을 쓸 수 있어요.</p><div class="shoplist">' + ids.map((id) => {
+      html += '<p class="dim">몬스터가 떨어뜨린 재료로 장비를 만들어요. 이 거리에서는 지금 장까지의 제작법을 쓸 수 있어요.</p><div class="shoplist">' + ids.map((id) => {
         const it = ITEMS[id], r = it.recipe, ok = R.canCraft(s, id);
         const need = Object.entries(r).filter(([k, n]) => k !== 'gold' && n > 0).map(([k, n]) => `<i class="${have(k) >= n ? 'ok' : 'no'}">${MATERIALS[k].icon}${MATERIALS[k].name} ${have(k)}/${n}</i>`).join(' ');
         return `<div class="row-it"><span class="ic" style="color:${RARITY[it.rar].color}">${itemIcon(it)}</span><div><b style="color:${RARITY[it.rar].color}">${esc(it.name)}</b><small>Lv.${it.lv} · ${statLine(it.st)}</small><small class="need">${need} · <i class="${s.gold >= r.gold ? 'ok' : 'no'}">💰${r.gold.toLocaleString()}</i></small></div><button data-craft="${id}" ${ok ? '' : 'disabled'}>만들기</button></div>`;
@@ -352,7 +352,7 @@ export class UI {
     on('[data-sel]', (b) => { if (!b.dataset.sel) return; this.popt = { ...this.popt, sel: +b.dataset.sel }; if (k === 'bag') this.popt.tab = 'gear'; sfx('ui'); this.render(); });
     on('[data-equip]', (b) => { if (R.equip(s, +b.dataset.equip)) { sfx('item'); g.rebuildHero(); this.render(); } });
     on('[data-quick]', (b) => { const id = b.dataset.quick; s.quick[CONSUMABLES[id].kind] = id; sfx('ui'); this.render(); });
-    on('[data-use]', (b) => { if (b.dataset.use === 'recall') { if (g.A.safe) return this.toast('이미 마을이에요'); this.close(); g.recall(); } else this.confirm('망각의 물약을 마시면 배운 스킬과 능력치 점수를 모두 돌려받아요. 마실까요?', () => { s.cons.forget--; R.resetPoints(s); this.refreshSlots(); sfx('heal'); this.render(); }); });
+    on('[data-use]', (b) => { if (b.dataset.use === 'recall') { if (g.A.safe) return this.toast('이미 쉼터 거리예요'); this.close(); g.recall(); } else this.confirm('망각의 물약을 마시면 배운 스킬과 능력치 점수를 모두 돌려받아요. 마실까요?', () => { s.cons.forget--; R.resetPoints(s); this.refreshSlots(); sfx('heal'); this.render(); }); });
     on('[data-learn]', (b) => { const id = b.dataset.learn, r = R.learn(s, id); if (r.ok) { sfx('levelup'); this.refreshSlots(); this.render(); if (r.needTrait) this.chooseTrait(id); } else { sfx('nope'); this.toast(r.why); } });
     on('[data-trait]', (b) => this.chooseTrait(b.dataset.trait));
     on('[data-slotset]', (b) => { const [id, i] = b.dataset.slotset.split(':'); const n = +i; const prev = s.slots.indexOf(id); if (s.slots[n] === id) s.slots[n] = null; else { if (prev >= 0) s.slots[prev] = s.slots[n]; s.slots[n] = id; } sfx('ui'); this.refreshSlots(); this.render(); });
@@ -473,7 +473,7 @@ export class UI {
   ending() {
     const s = this.g.s;
     this.modalOpen++;
-    const m = this.modal(`<h2>🐉 끝 — 그리고 계속</h2><p><b>${esc(s.name)}</b>, Lv.${s.lv} 익스퍼트 마법사</p><p>원소 ${s.elements.map((e) => ELEM_ICON[e]).join('')} · 쓰러뜨린 몬스터 ${s.kills.toLocaleString()} · 블링크 ${(s.flags.blinks || 0).toLocaleString()}번 · 모험 ${Math.floor(s.time / 60)}분</p><p class="dim">만든 사람 심심풀이 · 주인공과 캐럿의 바탕 Pepper&amp;Carrot (David Revoy, CC BY 4.0) · 픽셀 에셋 Pixel Crawler (Anokolisa)</p><div class="row"><button data-ok>자유 모험 계속하기</button></div>`);
+    const m = this.modal(`<h2>🐉 끝 — 그리고 계속</h2><p><b>${esc(s.name)}</b>, Lv.${s.lv} 익스퍼트 마법사</p><p>원소 ${s.elements.map((e) => ELEM_ICON[e]).join('')} · 쓰러뜨린 몬스터 ${s.kills.toLocaleString()} · 블링크 ${(s.flags.blinks || 0).toLocaleString()}번 · 모험 ${Math.floor(s.time / 60)}분</p><p class="dim">만든 사람 심심풀이 · 그림 LimeZu Modern Interiors (limezu.itch.io)</p><div class="row"><button data-ok>자유 모험 계속하기</button></div>`);
     m.querySelector('[data-ok]').onclick = () => { m.remove(); this.modalOpen--; };
   }
 }

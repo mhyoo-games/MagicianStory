@@ -5,7 +5,7 @@ import { buildRegion, tileAt, blinkLand, isWalkTile, SEGW, VOID, WATER, LAVA, WA
 import { buildMapView, labelSprite } from './engine/mapview.js';
 import { makeHuman, makeCreature, makePet, makeNpc, sprite, canvasTex, mat, glowMat, mesh, G } from './engine/models.js';
 import { glowDot } from './engine/mapview.js';
-import { crop, trim, Pix, cv } from './engine/sheets.js';
+import { special, Pix, cv } from './engine/sheets.js';
 import { FX, EL3, projMesh } from './engine/fx.js';
 import { cast, zig } from './cast.js';
 import { BOSS } from './bosses.js';
@@ -123,7 +123,7 @@ export class Game {
     R.visitTown(s, id);
     s.region = id;
     music.play(reg.music);
-    this.ui.banner(reg.name, reg.kind === 'town' ? '마을' : `${reg.ch}장 · ${['', '사냥터', '동굴'][reg.kind === 'cave' ? 2 : 1]}`);
+    this.ui.banner(reg.name, reg.kind === 'town' ? '쉼터 거리' : `${reg.ch}장 · ${['', '사냥터', '지하'][reg.kind === 'cave' ? 2 : 1]}`);
     this.checkStep();
     this.updateQuest();
     if (!first) this.save();
@@ -295,7 +295,7 @@ export class Game {
   nearInteract() {
     const h = this.h, s = this.s;
     for (const n of this.npcs) if (D(h.x, h.y, n.x, n.y) < 2.2) return `${n.name}`;
-    if (this.A.warp && D(h.x, h.y, this.A.warp.x, this.A.warp.y) < 2.2) return '순간 이동 비석';
+    if (this.A.warp && D(h.x, h.y, this.A.warp.x, this.A.warp.y) < 2.2) return '순간 이동 엘리베이터';
     for (const f of this.A.finds) if (!s.found[f.id] && D(h.x, h.y, f.x, f.y) < 1.6) return f.name;
     for (const p of Object.values(this.puz)) if (p.P.type === 'boulder' && !p.solved && D(h.x, h.y, p.reset.x + 0.5, p.reset.y + 0.5) < 1.6) return '되돌림 돌 (바위를 처음 자리로)';
     for (const sg of this.A.signs) if (D(h.x, h.y, sg.x + 0.5, sg.y + 0.5) < 1.8) return sg.tablet ? '석판 읽기' : '표지판 읽기';
@@ -635,7 +635,7 @@ export class Game {
       return;
     }
     const lost = Math.round(s.gold * 0.1); s.gold -= lost;
-    this.later(0.8, () => this.say([['sys', `쓰러졌어요… 마지막으로 들른 마을에서 깨어나요. (골드 -${lost})`]], () => {
+    this.later(0.8, () => this.say([['sys', `쓰러졌어요… 마지막으로 들른 쉼터 거리에서 깨어나요. (골드 -${lost})`]], () => {
       h.dead = false; this.buffs = []; h.st = {}; this.hs = R.heroStats(s, []); h.hp = this.hs.hp; h.mp = this.hs.mp;
       this.enter(s.lastTown, { warp: 1 });
     }));
@@ -689,7 +689,7 @@ export class Game {
     const s = this.s, h = this.h;
     if (h.dead || h.st.stun > 0) return;
     if (id === 'blink') return this.blink();
-    if (!this.canFight()) { this.ui.toast('마을 안에서는 마법을 쓸 수 없어요'); return; }
+    if (!this.canFight()) { this.ui.toast('쉼터 거리에서는 마법을 쓸 수 없어요'); return; }
     const sk = R.skillOf(s, id);
     if ((this.cds[id] || 0) > 0) return;
     if (h.mp < sk.mp) { this.ui.toast('마나가 모자라요'); sfx('nope'); return; }
@@ -1248,7 +1248,7 @@ export class Game {
       out.push({ x: n.x, h: 2.25, z: n.y, label: n.name, color: quest ? '#ffd23f' : '#ffffff', mark: quest ? '!' : null });
       if (n.escort || n.max) out.push({ x: n.x, h: 2.05, z: n.y, bar: n.hp / n.max, w: 40, color: '#7ad070' });
     }
-    if (this.A.warp) out.push({ x: this.A.warp.x, h: 3, z: this.A.warp.y, label: '순간 이동 비석', color: '#8ad8ff' });
+    if (this.A.warp) out.push({ x: this.A.warp.x, h: 3, z: this.A.warp.y, label: '순간 이동 엘리베이터', color: '#8ad8ff' });
     for (const f of this.A.finds) if (!s.found[f.id] && D(f.x, f.y, this.h.x, this.h.y) < 6) out.push({ x: f.x, h: 2.1, z: f.y, mark: '✦', mcolor: '#fff6a0' });
     if (this.defend) out.push({ x: this.defend.cart.x, h: 2, z: this.defend.cart.y, label: '광석 수레', color: '#ffe0a0' });
     else if (st && st.type === 'defend' && this.A.defend && st.region === this.A.id) out.push({ x: this.A.defend.x, h: 1.6, z: this.A.defend.y, mark: '!', label: '수레 지키기' });
@@ -1271,12 +1271,12 @@ const PZ = {
   plateOn: once('pOn', () => plate(true)), plateOff: once('pOff', () => plate(false)),
   swOn: once('sOn', () => { const p = new Pix(16, 16); p.rect(1, 1, 14, 14, [90, 90, 104]); p.rect(3, 3, 12, 12, [255, 210, 70]); p.outline(OL); return p.toCanvas(); }),
   swOff: once('sOff', () => { const p = new Pix(16, 16); p.rect(1, 1, 14, 14, [90, 90, 104]); p.rect(3, 3, 12, 12, [120, 100, 50]); p.rect(6, 6, 9, 9, [255, 210, 70]); p.outline(OL); return p.toCanvas(); }),
-  boulder: once('bld', () => trim(crop('rocks', 35, 19, 26, 27))),
+  boulder: once('bld', () => special('boulder')),
   resetStone: once('rst', () => { const p = new Pix(12, 22); p.rect(3, 6, 8, 21, [120, 120, 136]); p.rect(4, 7, 5, 20, [150, 150, 166]); p.poly([[6, 0], [9, 3], [6, 6], [3, 3]], [255, 210, 70]); p.outline(OL); return p.toCanvas(); }),
   coin: once('coin', () => { const p = new Pix(8, 8); p.disc(4, 4, 3, [255, 210, 60]); p.point(3, 3, [255, 250, 200]); p.line(4, 2, 4, 5, [200, 150, 30]); p.outline(OL); return p.toCanvas(); }),
   gem: (id) => once('gem' + id, () => { const c = id === 'stone' ? [80, 140, 255] : id === 'crystal' ? [200, 120, 255] : [130, 210, 100]; const p = new Pix(10, 10); p.poly([[5, 0], [9, 4], [5, 9], [1, 4]], c); p.poly([[5, 1], [6, 4], [5, 7], [3, 4]], [255, 255, 255, 160]); p.outline(OL); return p.toCanvas(); })(),
   potion: (col) => once('pot' + col, () => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(col.slice(i, i + 2), 16)); const p = new Pix(8, 11); p.rect(3, 0, 4, 2, [180, 160, 130]); p.disc(4, 7, 3, [r, g, b]); p.point(3, 6, [255, 255, 255]); p.outline(OL); return p.toCanvas(); })(),
-  chest: once('chest', () => trim(crop('eso', 88, 19, 17, 13))),
+  chest: once('chest', () => special('chest')),
   beam: once('beam', () => { const c = cv(8, 40), g = c.getContext('2d'); for (let y = 0; y < 40; y++) { g.fillStyle = `rgba(255,255,255,${(y / 40 * 0.9).toFixed(2)})`; g.fillRect(2, y, 4, 1); g.fillStyle = `rgba(255,255,255,${(y / 40 * 0.4).toFixed(2)})`; g.fillRect(1, y, 1, 1); g.fillRect(6, y, 1, 1); } return c; }),
   ice: once('ice', () => { const p = new Pix(16, 24); p.rect(1, 2, 14, 23, [190, 235, 255, 150]); for (let y = 4; y < 22; y += 5) p.line(3, y, 6, y - 3, [255, 255, 255, 220]); p.outline([60, 120, 170, 255]); return p.toCanvas(); }),
 };

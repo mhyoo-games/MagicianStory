@@ -1,4 +1,4 @@
-// 픽셀 그리기 (코드로 그리는 몬스터·펫·마법 탄). 고양이 캐럿은 웹툰 Pepper&Carrot(David Revoy, CC BY 4.0)을 바탕으로 다시 그린 것.
+// 픽셀 그리기 (코드로 그리는 몬스터·펫·마법 탄). 고양이 펫은 LimeZu 고양이 그림을 쓰고, 여기서는 여우·토끼 같은 나머지 펫의 몸을 그린다.
 import { Pix, shade, tint, rng, makeCanvas } from './pix.js';
 
 const EYE = [42, 26, 18], BLUSH = [241, 155, 138], MOUTH = [122, 59, 42], BOOT = [74, 44, 29];
@@ -255,7 +255,6 @@ export function cat(c, f, mode = 'walk', hat = null) {
   return p;
 }
 export const CATS = {
-  carrot: { base: [240, 138, 52], dark: [196, 98, 31], belly: [251, 227, 200], pattern: 'stripes' },
   midnight: { base: [48, 44, 58], dark: [28, 26, 36], belly: [70, 66, 82], pattern: 'none', eye: [240, 210, 60] },
   snow: { base: [244, 242, 238], dark: [200, 196, 190], belly: [255, 255, 255], pattern: 'none', eye: [80, 150, 220] },
   ash: { base: [140, 144, 156], dark: [100, 104, 116], belly: [200, 202, 210], pattern: 'stripes' },

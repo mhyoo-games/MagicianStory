@@ -1,0 +1,498 @@
+{
+ "_": "지역마다 현대식 실내 모습. floor·path·ice·stone = 바닥 시트(3×2칸) 왼쪽 위 칸, wall = 벽 시트(3×2칸) 왼쪽 위 칸, props = 가구를 고르는 LimeZu 테마, void = 낭떠러지 색",
+ "extraThemes": [
+  "generic",
+  "grocery_store",
+  "clothing_store",
+  "hospital",
+  "classroom_and_library",
+  "livingroom",
+  "conference_hall",
+  "kitchen",
+  "music_and_sport"
+ ],
+ "shops": {
+  "potion": "hospital",
+  "general": "grocery_store",
+  "cloth": "clothing_store",
+  "smith": "music_and_sport",
+  "staff": "classroom_and_library",
+  "pet": "livingroom",
+  "hall": "conference_hall",
+  "house": "livingroom"
+ },
+ "skins": {
+  "t_lumina": {
+   "name": "루미나 마법학원 로비",
+   "floor": [
+    4,
+    2
+   ],
+   "path": [
+    12,
+    10
+   ],
+   "wall": [
+    0,
+    16
+   ],
+   "props": [
+    "generic",
+    "livingroom"
+   ]
+  },
+  "r_hill": {
+   "name": "학원 교실 복도",
+   "floor": [
+    0,
+    24
+   ],
+   "path": [
+    12,
+    6
+   ],
+   "wall": [
+    22,
+    24
+   ],
+   "props": [
+    "classroom_and_library"
+   ]
+  },
+  "r_forest": {
+   "name": "실내 체육관",
+   "floor": [
+    0,
+    12
+   ],
+   "path": [
+    8,
+    12
+   ],
+   "wall": [
+    0,
+    4
+   ],
+   "props": [
+    "gym"
+   ]
+  },
+  "r_gcave": {
+   "name": "학원 지하 놀이방",
+   "floor": [
+    4,
+    32
+   ],
+   "path": [
+    12,
+    16
+   ],
+   "wall": [
+    0,
+    34
+   ],
+   "props": [
+    "basement"
+   ]
+  },
+  "t_hari": {
+   "name": "하리 상가",
+   "floor": [
+    8,
+    32
+   ],
+   "path": [
+    0,
+    24
+   ],
+   "wall": [
+    22,
+    18
+   ],
+   "props": [
+    "generic",
+    "grocery_store"
+   ]
+  },
+  "r_swamp": {
+   "name": "안개 낀 대중목욕탕",
+   "floor": [
+    12,
+    28
+   ],
+   "path": [
+    8,
+    32
+   ],
+   "wall": [
+    22,
+    14
+   ],
+   "props": [
+    "bathroom"
+   ]
+  },
+  "r_temple": {
+   "name": "물에 잠긴 수족관",
+   "floor": [
+    8,
+    30
+   ],
+   "path": [
+    12,
+    30
+   ],
+   "wall": [
+    22,
+    10
+   ],
+   "props": [
+    "fishing"
+   ]
+  },
+  "t_dorn": {
+   "name": "도른 공장 거리",
+   "floor": [
+    12,
+    20
+   ],
+   "path": [
+    12,
+    26
+   ],
+   "wall": [
+    0,
+    8
+   ],
+   "props": [
+    "generic",
+    "conference_hall"
+   ]
+  },
+  "r_canyon": {
+   "name": "붉은 연습실 건물",
+   "floor": [
+    8,
+    14
+   ],
+   "path": [
+    0,
+    28
+   ],
+   "wall": [
+    11,
+    24
+   ],
+   "props": [
+    "music_and_sport"
+   ]
+  },
+  "r_mine": {
+   "name": "불타는 대형 주방",
+   "floor": [
+    4,
+    20
+   ],
+   "path": [
+    4,
+    6
+   ],
+   "wall": [
+    11,
+    6
+   ],
+   "props": [
+    "kitchen"
+   ]
+  },
+  "t_serena": {
+   "name": "세레나 겨울 축제 거리",
+   "floor": [
+    0,
+    18
+   ],
+   "path": [
+    0,
+    26
+   ],
+   "wall": [
+    22,
+    2
+   ],
+   "props": [
+    "christmas",
+    "generic"
+   ]
+  },
+  "r_frost": {
+   "name": "냉동 창고",
+   "floor": [
+    8,
+    32
+   ],
+   "path": [
+    12,
+    32
+   ],
+   "wall": [
+    0,
+    2
+   ],
+   "props": [
+    "grocery_store"
+   ]
+  },
+  "r_palace": {
+   "name": "얼어붙은 아이스크림 공장",
+   "floor": [
+    8,
+    2
+   ],
+   "path": [
+    12,
+    28
+   ],
+   "wall": [
+    22,
+    30
+   ],
+   "props": [
+    "ice_cream_shop",
+    "kitchen"
+   ]
+  },
+  "t_aero": {
+   "name": "아에로 방송국 로비",
+   "floor": [
+    12,
+    4
+   ],
+   "path": [
+    12,
+    32
+   ],
+   "wall": [
+    22,
+    8
+   ],
+   "props": [
+    "television_and_film_studio",
+    "generic"
+   ]
+  },
+  "r_bridge": {
+   "name": "고층 아파트 옥상",
+   "floor": [
+    4,
+    28
+   ],
+   "path": [
+    12,
+    36
+   ],
+   "wall": [
+    0,
+    30
+   ],
+   "props": [
+    "condominium",
+    "livingroom"
+   ],
+   "void": "#0c1428"
+  },
+  "r_tower": {
+   "name": "바람 부는 방송 스튜디오",
+   "floor": [
+    8,
+    28
+   ],
+   "path": [
+    12,
+    10
+   ],
+   "wall": [
+    0,
+    32
+   ],
+   "props": [
+    "television_and_film_studio"
+   ]
+  },
+  "t_libra": {
+   "name": "리브라 박물관 거리",
+   "floor": [
+    0,
+    20
+   ],
+   "path": [
+    0,
+    22
+   ],
+   "wall": [
+    11,
+    18
+   ],
+   "props": [
+    "museum",
+    "generic"
+   ]
+  },
+  "r_stacks": {
+   "name": "잠긴 도서관",
+   "floor": [
+    0,
+    28
+   ],
+   "path": [
+    4,
+    8
+   ],
+   "wall": [
+    11,
+    16
+   ],
+   "props": [
+    "classroom_and_library"
+   ]
+  },
+  "r_vault": {
+   "name": "박물관 수장고",
+   "floor": [
+    8,
+    34
+   ],
+   "path": [
+    12,
+    26
+   ],
+   "wall": [
+    11,
+    36
+   ],
+   "props": [
+    "museum"
+   ]
+  },
+  "t_sahar": {
+   "name": "사하르 다다미 거리",
+   "floor": [
+    0,
+    8
+   ],
+   "path": [
+    4,
+    28
+   ],
+   "wall": [
+    0,
+    22
+   ],
+   "props": [
+    "japanese_interiors"
+   ]
+  },
+  "r_desert": {
+   "name": "모래바람 미술관",
+   "floor": [
+    4,
+    6
+   ],
+   "path": [
+    0,
+    26
+   ],
+   "wall": [
+    0,
+    6
+   ],
+   "props": [
+    "art",
+    "museum"
+   ]
+  },
+  "r_maze": {
+   "name": "시간이 멈춘 병원",
+   "floor": [
+    12,
+    32
+   ],
+   "path": [
+    8,
+    32
+   ],
+   "wall": [
+    11,
+    30
+   ],
+   "props": [
+    "hospital"
+   ]
+  },
+  "t_camp": {
+   "name": "봉인 경비대 본부",
+   "floor": [
+    12,
+    8
+   ],
+   "path": [
+    12,
+    26
+   ],
+   "wall": [
+    22,
+    6
+   ],
+   "props": [
+    "conference_hall",
+    "jail"
+   ]
+  },
+  "r_volcano": {
+   "name": "불타는 핼러윈 저택",
+   "floor": [
+    4,
+    18
+   ],
+   "path": [
+    8,
+    18
+   ],
+   "wall": [
+    11,
+    10
+   ],
+   "props": [
+    "halloween"
+   ]
+  },
+  "r_lair": {
+   "name": "지하 의식장",
+   "floor": [
+    12,
+    22
+   ],
+   "path": [
+    8,
+    20
+   ],
+   "wall": [
+    11,
+    32
+   ],
+   "props": [
+    "halloween",
+    "basement"
+   ]
+  }
+ },
+ "defaults": {
+  "ice": [
+   12,
+   30
+  ],
+  "stone": [
+   4,
+   32
+  ]
+ }
+}

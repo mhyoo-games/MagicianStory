@@ -1,7 +1,7 @@
 // 픽셀 캐릭터를 화면에 세우기: 시트 한 장(atlas)을 판 하나에 붙이고 프레임마다 그림 자리만 옮긴다.
 // 1칸 = 16px = 1m. 판은 땅에 수직으로 서 있고(x·높이 평면), 카메라가 비스듬히 보여 준다.
 import * as THREE from 'three';
-import { heroSet, monsterSet, npcSet, petSet, cv } from './sheets.js';
+import { heroSet, monsterSet, npcSet, petSet, cv, lzAnim } from './sheets.js';
 
 export const PX = 16;
 const M = new Map();
@@ -58,6 +58,14 @@ export class Actor {
     this.H = (set.ay - set.top) / PX * this.k;
     this.base = new THREE.Color(1, 1, 1); this.cur = 'idle'; this.dir = set.sideOnly ? 'side' : 'down'; this.flip = false; this.fi = 0; this.ft = 0; this.once = null; this.castT = 0; this.flashOn = false;
     this.frame(this.list()[0]);
+    // 마법사: 지팡이 대신 곁에 떠다니는 마법책 (LimeZu 움직이는 물건)
+    if (set.book) {
+      const fr = lzAnim('spellbook');
+      this.bookFr = fr.map((c) => canvasTex(c)); this.bookI = 0; this.bookT = 0;
+      this.book = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.8), new THREE.MeshBasicMaterial({ map: this.bookFr[0], alphaTest: 0.5, side: THREE.DoubleSide }));
+      this.book.material.color.set(set.book).lerp(new THREE.Color(1, 1, 1), 0.55);
+      this.root.add(this.book);
+    }
   }
   list() { const a = this.set.anims[this.cur] || this.set.anims.idle; return a[this.dir] || a.side || a.down; }
   frame(i) { const c = this.set.cols, r = this.set.rows; this.tex.offset.set((i % c) / c, 1 - (Math.floor(i / c) + 1) / r); }
@@ -76,6 +84,12 @@ export class Actor {
     this.ft += dt * (SPEED[this.cur] || 8) * (st.rate || 1);
     while (this.ft >= 1) { this.ft -= 1; this.fi++; if (this.fi >= l.length) { if (this.once) { const f = this.once; this.once = null; this.fi = l.length - 1; f(); if (this.cur === 'death') { this.fi = l.length - 1; this.ft = -999; } } else this.fi = 0; } }
     this.frame(l[Math.min(this.fi, l.length - 1)]);
+    if (this.book) {
+      this.bookT += dt * (this.castT > 0 ? 30 : 10);
+      const i = Math.floor(this.bookT) % this.bookFr.length; if (i !== this.bookI) { this.bookI = i; this.book.material.map = this.bookFr[i]; }
+      const side = this.dir === 'side' ? (this.flip ? 1 : -1) : 1;
+      this.book.position.set(0.62 * side * this.k, (1.25 + Math.sin(t * 2.6) * 0.1) * this.k, this.dir === 'up' ? -0.05 : 0.05);
+    }
     this.body.position.y = (st.lift || 0) + (st.flying ? 1.6 + Math.sin(t * 3) * 0.15 : 0);
     if (this.castT > 0) { this.castT -= dt; this.mat.color.setRGB(1.5, 1.3, 1.9); } else if (!this.flashOn) this.mat.color.copy(this.base);
   }

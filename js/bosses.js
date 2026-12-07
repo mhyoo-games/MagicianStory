@@ -1,10 +1,10 @@
 // 중간보스 · 보스 · 시험관의 기믹과 공격. 바닥 경고(빨간 표시)가 차오르면 터진다 → 블링크로 피하기.
 import * as THREE from 'three';
 import { mesh, G, mat, glowMat, sprite } from './engine/models.js';
-import { crop, trim } from './engine/sheets.js';
+import { special } from './engine/sheets.js';
 let PIL = null, FIRE = null;
-const pillarImg = () => PIL || (PIL = trim(crop('rocks', 2, 19, 28, 43)));
-const fireImg = () => FIRE || (FIRE = trim(crop('fire', 0, 0, 32, 48)));
+const pillarImg = () => PIL || (PIL = special('pillar'));
+const fireImg = () => FIRE || (FIRE = special('fire'));
 import { EL3 } from './engine/fx.js';
 import { sfx } from './audio.js';
 import { zig } from './cast.js';
@@ -239,7 +239,7 @@ export const BOSS = {
   },
   ceres: {
     init(g, m) { m.el = 'ice'; m.bs.armor = 1; g.later(0.05, () => this.braziers(g, m)); },
-    braziers(g, m) { for (const f of m.bs.flames || []) g.ents.remove(f); m.bs.flames = []; m.bs.lit = 0; m.bs.braz = objects(g, m, 'brazier', anchors(g), 1.5); g.ui.toast('꺼진 화로 넷을 마법으로 켜면 얼음 갑옷이 녹아요!'); },
+    braziers(g, m) { for (const f of m.bs.flames || []) g.ents.remove(f); m.bs.flames = []; m.bs.lit = 0; m.bs.braz = objects(g, m, 'brazier', anchors(g), 1.5); g.ui.toast('꺼진 촛대 넷을 마법으로 켜면 얼음 갑옷이 녹아요!'); },
     onHurt(g, m) { return m.bs.armor ? 0.05 : 1.6; },
     onChild(g, m, c) {
       if (c.id !== 'brazier') return;
@@ -333,9 +333,9 @@ export const BOSS = {
     },
   },
   nekros: {
-    init(g, m) { m.el = 'dark'; m.undying = 1; g.later(0.05, () => { m.bs.jars = objects(g, m, 'phylactery', anchors(g).slice(0, 3), 4); g.ui.toast('영혼 그릇이 남아 있는 한 네크로스는 쓰러지지 않아요!'); }); },
-    onHurt(g, m) { if (alive(m.bs.jars).length && m.hp < m.max * 0.15) { g.later(0.01, () => { if (m.alive) { m.hp = m.max * 0.4; g.ui.toast('네크로스가 영혼 그릇의 힘으로 되살아났어요!'); g.fx.pillar(m.x, m.y, 'heal', 6, 1.2, 1); sfx('roar'); } }); } return 1; },
-    onChild(g, m, c) { if (c.id === 'phylactery') { const n = alive(m.bs.jars).length; g.ui.toast(n ? `영혼 그릇 ${n}개 남음` : '영혼 그릇이 모두 깨졌어요! 이제 쓰러뜨릴 수 있어요.'); } },
+    init(g, m) { m.el = 'dark'; m.undying = 1; g.later(0.05, () => { m.bs.jars = objects(g, m, 'phylactery', anchors(g).slice(0, 3), 4); g.ui.toast('영혼 어항이 남아 있는 한 네크로스는 쓰러지지 않아요!'); }); },
+    onHurt(g, m) { if (alive(m.bs.jars).length && m.hp < m.max * 0.15) { g.later(0.01, () => { if (m.alive) { m.hp = m.max * 0.4; g.ui.toast('네크로스가 영혼 어항의 힘으로 되살아났어요!'); g.fx.pillar(m.x, m.y, 'heal', 6, 1.2, 1); sfx('roar'); } }); } return 1; },
+    onChild(g, m, c) { if (c.id === 'phylactery') { const n = alive(m.bs.jars).length; g.ui.toast(n ? `영혼 어항 ${n}개 남음` : '영혼 어항이 모두 깨졌어요! 이제 쓰러뜨릴 수 있어요.'); } },
     update(g, m, dt) {
       const jars = alive(m.bs.jars); shieldBubble(m, jars.length > 0, '#80ff80');
       for (const [i, j] of jars.entries()) { const a = m.bs.t * 0.4 + i * 2.09; const x = g.A.arena.x + Math.cos(a) * 5.5, y = g.A.arena.y + Math.sin(a) * 4.5; if (g.walk(x, y)) { j.x = x; j.y = y; } }
